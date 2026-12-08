@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -23,6 +23,7 @@ export default function CartDrawer() {
     name: '',
     address: '',
   });
+  const [error, setError] = useState('');
 
   useEscapeKey(isCartOpen, closeCart);
 
@@ -32,6 +33,22 @@ export default function CartDrawer() {
     name: customer.name,
     address: customer.address,
   });
+
+  const handleSendOrder = (e) => {
+    if (!cartItems.length) {
+      e.preventDefault();
+      setError('Please add at least one flavor to your cart.');
+      return;
+    }
+
+    if (!customer.name.trim() || !customer.address.trim()) {
+      e.preventDefault();
+      setError('Please enter your name and delivery address before sending.');
+      return;
+    }
+
+    setError('');
+  };
 
   return (
     <>
@@ -72,30 +89,41 @@ export default function CartDrawer() {
         </div>
 
         <input
+          type="text"
           placeholder="Your name"
+          aria-label="Your name"
           autoComplete="name"
           value={customer.name}
-          onChange={(e) =>
-            setCustomer((prev) => ({ ...prev, name: e.target.value }))
-          }
+          onChange={(e) => {
+            if (error) setError('');
+            setCustomer((prev) => ({ ...prev, name: e.target.value }));
+          }}
         />
         <input
+          type="text"
           placeholder="Delivery address"
+          aria-label="Delivery address"
           autoComplete="street-address"
           value={customer.address}
-          onChange={(e) =>
-            setCustomer((prev) => ({ ...prev, address: e.target.value }))
-          }
+          onChange={(e) => {
+            if (error) setError('');
+            setCustomer((prev) => ({ ...prev, address: e.target.value }));
+          }}
         />
+
+        {error && (
+          <p className="cart-error" role="alert">
+            {error}
+          </p>
+        )}
+
         <Button
           as="a"
           className="wa"
           href={whatsappHref}
           target={cartItems.length ? '_blank' : undefined}
           rel={cartItems.length ? 'noopener noreferrer' : undefined}
-          onClick={(e) => {
-            if (!cartItems.length) e.preventDefault();
-          }}
+          onClick={handleSendOrder}
         >
           Send order on WhatsApp
         </Button>

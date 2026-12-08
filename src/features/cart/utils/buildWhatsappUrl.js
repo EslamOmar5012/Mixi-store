@@ -25,13 +25,7 @@ export function buildWhatsappUrl({ cartItems, totalPrice, name = '', address = '
   const encodedMessage = encodeURIComponent(lines.join('\n'));
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodedMessage}`;
 }
-```[cite: 64]
 
----
-
-### 2. `src/features/cart/components/CartDrawer/CartDrawer.jsx`
-
-```javascript
 import React, { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
@@ -165,18 +159,3 @@ export default function CartDrawer() {
     </>
   );
 }
-```[cite: 66]
-
----
-
-### 3. `src/features/cart/components/CartDrawer/CartDrawer.css`
-
-Add the `.cart-error` style block at the end of `CartDrawer.css`:
-
-```css
-.cart-error {
-  color: #f28b82;
-  font-size: 13px;
-  margin: 4px 0 8px;
-}
-```[cite: 65]

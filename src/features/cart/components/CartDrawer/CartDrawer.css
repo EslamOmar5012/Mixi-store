@@ -73,3 +73,9 @@
   display: block;
   width: 100%;
 }
+
+.cart-error {
+  color: #f28b82;
+  font-size: 13px;
+  margin: 4px 0 8px;
+}
