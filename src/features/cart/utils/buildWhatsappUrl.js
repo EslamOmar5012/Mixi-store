@@ -1,5 +1,15 @@
 import { siteConfig } from '@/config/siteConfig';
 import { formatCurrency } from '@/utils/formatCurrency';
+import React, { useState } from 'react';
+import { useCart } from '@/context/CartContext';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
+import { formatCurrency } from '@/utils/formatCurrency';
+import { buildWhatsappUrl } from '@/features/cart/utils/buildWhatsappUrl';
+import CartItem from '@/features/cart/components/CartItem/CartItem';
+import Button from '@/components/ui/Button/Button';
+import './CartDrawer.css';
 
 export function buildWhatsappUrl({ cartItems, totalPrice, name = '', address = '' }) {
   if (!cartItems.length) return '#';
@@ -26,16 +36,7 @@ export function buildWhatsappUrl({ cartItems, totalPrice, name = '', address = '
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodedMessage}`;
 }
 
-import React, { useState } from 'react';
-import { useCart } from '@/context/CartContext';
-import { useEscapeKey } from '@/hooks/useEscapeKey';
-import { useLocalStorage } from '@/hooks/useLocalStorage';
-import { STORAGE_KEYS } from '@/constants/storageKeys';
-import { formatCurrency } from '@/utils/formatCurrency';
-import { buildWhatsappUrl } from '@/features/cart/utils/buildWhatsappUrl';
-import CartItem from '@/features/cart/components/CartItem/CartItem';
-import Button from '@/components/ui/Button/Button';
-import './CartDrawer.css';
+
 
 export default function CartDrawer() {
   const {
