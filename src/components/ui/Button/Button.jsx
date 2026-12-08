@@ -1,0 +1,15 @@
+import React from 'react';
+import './Button.css';
+
+export default function Button({
+  as: Component = 'button',
+  className = '',
+  children,
+  ...props
+}) {
+  return (
+    <Component className={`btn-base ${className}`.trim()} {...props}>
+      {children}
+    </Component>
+  );
+}

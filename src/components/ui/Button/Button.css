@@ -1,0 +1,12 @@
+.btn-base {
+  background: var(--btn);
+  color: var(--btnink);
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font: 600 15px var(--sans);
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}

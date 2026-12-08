@@ -1,0 +1,43 @@
+:root {
+  --bg: #1d130d;
+  --bg2: #2a1a12;
+  --ink: #f4ead8;
+  --mute: #c9b99f;
+  --gold: #d3ab55;
+  --line: rgba(211, 171, 85, 0.28);
+  --btn: #d3ab55;
+  --btnink: #1d130d;
+  --img1: url('/assets/images/hero-cups.jpg');
+  color-scheme: dark;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Cairo', system-ui, sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f6efe2;
+    --bg2: #ebe0cc;
+    --ink: #2a1a12;
+    --mute: #6b5846;
+    --gold: #8a6a1f;
+    --line: rgba(138, 106, 31, 0.3);
+    --btn: #2a1a12;
+    --btnink: #f6efe2;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f6efe2;
+  --bg2: #ebe0cc;
+  --ink: #2a1a12;
+  --mute: #6b5846;
+  --gold: #8a6a1f;
+  --line: rgba(138, 106, 31, 0.3);
+  --btn: #2a1a12;
+  --btnink: #f6efe2;
+  color-scheme: light;
+}
